@@ -36,6 +36,7 @@ OpenSSL (`ecp_nistz256_inv_mod_ord`), BoringSSL (`p256-nistz`) and Go (`crypto/i
 - `p256_scalar_inv_253s_28m.acc` — Human-readable `addchain`-style schedule (`double`, `shift`, `add`).
 - `chain_steps.txt` — Explicit 281-step strictly increasing index representation (`a[k] = a[i] + a[j]`, `a[0] = 1`).
 - `p256-scalar-inverse-281.txt` — Strictly increasing one-integer-per-line format (`282` lines, `additionchains.com` format).
+- `compare.py` — Side-by-side check against the chain listed on `additionchains.com` (see below).
 - `verify.py` — Zero-dependency Python verifier checking all three files from `{1}`, exact `(S, M)` counts, peak live registers, and 100 random 256-bit modular inverses (`inv(x) * x == 1 mod n`).
 
 ## Quick Verification
@@ -43,6 +44,14 @@ OpenSSL (`ecp_nistz256_inv_mod_ord`), BoringSSL (`p256-nistz`) and Go (`crypto/i
 ```bash
 python3 verify.py
 ```
+
+## Compare with the listed chain
+
+```bash
+python3 compare.py
+```
+
+Downloads the chain listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, 2026) and checks it and this repository's chain with the same rules: valid chain from 1, ends at `n - 2`, the same S/M counting, and 200 modular inverses each. It prints both lengths and costs side by side. To use a copy you downloaded yourself: `python3 compare.py <file>`. Zero dependencies.
 
 ## License
 
