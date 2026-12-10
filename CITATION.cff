@@ -10,6 +10,7 @@ date-released: "2026-12-10"
 license: MIT
 repository-code: "https://github.com/verifyhash/p256-scalar-inv-281"
 url: "https://verifyhash.com/research/p256-scalar-inv-281/"
+doi: "10.5281/zenodo.25049167"
 abstract: "Constant-time Fermat addition chain for NIST P-256 (secp256r1) scalar inversion (n - 2): 281 = 253 S + 28 M; same length as the best chain listed on additionchains.com (Brian Smith, 2026: 252 S + 29 M) with one multiplication traded for one squaring, 13 operations shorter than mmcloughlin/addchain v0.4.0; with a zero-dependency Python verifier."
 keywords:
   - addition chain
