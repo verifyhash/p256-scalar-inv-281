@@ -15,7 +15,8 @@ n - 2 = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC63254F
 ## Summary
 
 - **Total operations:** **`281`** (`253` squarings + `28` multiplications)
-- **Same length as the best listed chain, lower weighted cost:** ties the 281-op chain listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, Nov 2026, `252S + 29M`) and trades **1 multiplication for 1 squaring** (`253S + 28M`), so the weighted cost is strictly lower for **every `S/M < 1.00`** (equal at `S/M = 1.00`).
+- **Same length as the previous best listed chain, lower weighted cost:** ties the 281-op chain previously listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, Nov 2026, `252S + 29M`) and trades **1 multiplication for 1 squaring** (`253S + 28M`), so the weighted cost is strictly lower for **every `S/M < 1.00`** (equal at `S/M = 1.00`).
+- **Listed:** since 10 December 2026 this chain is the one listed for NIST P-256 scalar inversion at [`additionchains.com`](https://additionchains.com/LargeChains.html).
 - **Against `mmcloughlin/addchain` v0.4.0:** **`-13` ops shorter** (`281` vs `294 = 251S + 43M`), and `-11` ops shorter than Brian Smith's 2017 chain (`292`).
 - **Peak live registers:** **`13`** 256-bit registers in-place (`416 bytes` stack; `14` in pure SSA = `448 bytes`).
 - Neither chain is proved globally optimal.
@@ -38,7 +39,7 @@ OpenSSL (`ecp_nistz256_inv_mod_ord`), BoringSSL (`p256-nistz`) and Go (`crypto/i
 - `p256_scalar_inv_253s_28m.acc` — Human-readable `addchain`-style schedule (`double`, `shift`, `add`).
 - `chain_steps.txt` — Explicit 281-step strictly increasing index representation (`a[k] = a[i] + a[j]`, `a[0] = 1`).
 - `p256-scalar-inverse-281.txt` — Strictly increasing one-integer-per-line format (`282` lines, `additionchains.com` format).
-- `compare.py` — Side-by-side check against the chain listed on `additionchains.com` (see below).
+- `compare.py` — Side-by-side check against Brian Smith's chain, previously listed on `additionchains.com` (see below).
 - `verify.py` — Zero-dependency Python verifier checking all three files from `{1}`, exact `(S, M)` counts, peak live registers, and 100 random 256-bit modular inverses (`inv(x) * x == 1 mod n`).
 
 ## Quick Verification
@@ -47,13 +48,13 @@ OpenSSL (`ecp_nistz256_inv_mod_ord`), BoringSSL (`p256-nistz`) and Go (`crypto/i
 python3 verify.py
 ```
 
-## Compare with the listed chain
+## Compare with Brian Smith's chain
 
 ```bash
 python3 compare.py
 ```
 
-Downloads the chain listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, 2026) and checks it and this repository's chain with the same rules: valid chain from 1, ends at `n - 2`, the same S/M counting, and 200 modular inverses each. It prints both lengths and costs side by side. To use a copy you downloaded yourself: `python3 compare.py <file>`. Zero dependencies.
+Downloads Brian Smith's chain (2026), which was listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) before this one and is still served there, and checks it and this repository's chain with the same rules: valid chain from 1, ends at `n - 2`, the same S/M counting, and 200 modular inverses each. It prints both lengths and costs side by side. To use a copy you downloaded yourself: `python3 compare.py <file>`. Zero dependencies.
 
 ## Cite
 
